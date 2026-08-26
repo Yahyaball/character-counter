@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | Character counter</title>
+    <link rel="stylesheet" href="scss/styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <img
+        src="assets/images/logo-dark-theme.svg"
+        alt="Character Counter"
+        class="logo"
+        id="logo"
+      />
+      <button type="button" class="settings" id="button-toggle">
+        <img
+          src="assets/images/icon-sun.svg"
+          alt="toggle light theme"
+          class="button-icon"
+          id="button-icon"
+        />
+      </button>
+    </header>
+    <main>
+      <h1 class="center">Analyze your text in real-time.</h1>
+      <form id="main" onkeypress="if (event.which == 13) return false;">
+        <div class="textarea-divider">
+          <textarea
+            class="area"
+            name="area"
+            id="area"
+            placeholder="Start typing here… (or paste your text)"
+            aria-label="Start typing here… (or paste your text)"
+          ></textarea>
+          <p id="error-text" class="error-text"></p>
+        </div>
+        <fieldset>
+          <legend>Options</legend>
+          <div class="checkboxes">
+            <div class="checkbox-input">
+              <input
+                type="checkbox"
+                name="exclude-spaces"
+                id="exclude-spaces"
+                aria-describedby="exclude"
+                aria-label="Double tap to check"
+              />
+              <label for="exclude-spaces" id="exclude" inert
+                >Exclude Spaces</label
+              >
+            </div>
+            <div class="checkbox-input">
+              <input
+                type="checkbox"
+                name="set-character-limit"
+                id="set-character-limit"
+                aria-describedby="char-limit"
+                aria-label="Double tap to check"
+              />
+              <label for="set-character-limit" id="char-limit" inert
+                >Set Character Limit</label
+              >
+              <input
+                type="number"
+                name="limit-num"
+                id="limit-num"
+                class="limit-num text-preset-4"
+                aria-roledescription="Type character limit here"
+              />
+            </div>
+          </div>
+          <p class="reading-time" id="approx-time">
+            Approx. reading time: &lt;1 minute
+          </p>
+        </fieldset>
+      </form>
+      <article class="stats">
+        <div class="container-1">
+          <section class="stat-container purple">
+            <p class="text-preset-1" id="characters">00</p>
+            <p id="total-characters-text" class="text-preset-3">
+              Total Characters
+              <span id="no-space" class="text-preset-4" hidden>(no space)</span>
+            </p>
+          </section>
+          <section class="stat-container yellow">
+            <p class="text-preset-1" id="word">00</p>
+            <p class="text-preset-3">Word Count</p>
+          </section>
+          <section class="stat-container orange">
+            <p class="text-preset-1" id="sentence">00</p>
+            <p class="text-preset-3">Sentence Count</p>
+          </section>
+        </div>
+        <section class="container-2">
+          <h2 class="density-title">Letter Density</h2>
+          <p id="no-characters">
+            No characters found. Start typing to see letter density.
+          </p>
+          <ol class="list-container" id="list-container"></ol>
+          <p
+            class="text-preset-3"
+            role="button"
+            style="cursor: pointer; display: none"
+            id="see-more"
+            aria-expanded="false"
+            tabindex="0"
+          >
+            See more <i class="fa-solid fa-chevron-down"></i>
+          </p>
+        </section>
+      </article>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+@use "../abstracts/" as *;
+
+.text-preset-1, h1 {
+    @include text-preset-1(mobile);
+    @media screen and (min-width: 48rem) {
+     @include text-preset-1(desktop);   
+    }
+}
+.text-preset-2, h2 {
+    @include text-preset-2;
+}
+.text-preset-3, textarea {
+  @include text-preset-3;
+}
+.text-preset-4, label, p, li {
+    @include text-preset-4;
+}

@@ -1,0 +1,13 @@
+@use 'abstracts';
+@use 'base';
+@use 'themes';
+@use 'components';
+@use 'layout';
+@use 'pages';
+@use 'vendor/fontawesome/variables' with (
+  // customizing $font-path - make sure it points to where your webfonts are stored in your project
+  $font-path: '../webfonts'
+);
+@use 'vendor/fontawesome/fontawesome';
+@use 'vendor/fontawesome/fa' as fa;
+@use 'vendor/fontawesome/solid' as fa-solid;

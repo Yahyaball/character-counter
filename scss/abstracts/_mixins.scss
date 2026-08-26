@@ -1,0 +1,31 @@
+@mixin text-preset-1($screen) {
+  @if $screen == "mobile" {
+    font-size: 2.5rem;
+  } @else {
+    font-size: 4rem;
+  }
+  line-height: 100%;
+  letter-spacing: -0.0625rem;
+  font-weight: 700;
+}
+
+@mixin text-preset-2 {
+  font-size: 1.5rem;
+  line-height: 130%;
+  letter-spacing: -0.0625rem;
+  font-weight: 600;
+}
+
+@mixin text-preset-3 {
+  font-size: 1.25rem;
+  line-height: 140%;
+  letter-spacing: -0.0375rem;
+  font-weight: 400;
+}
+
+@mixin text-preset-4 {
+  font-size: 1rem;
+  line-height: 130%;
+  letter-spacing: -0.0375rem;
+  font-weight: 400;
+}

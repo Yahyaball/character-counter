@@ -1,0 +1,213 @@
+@use "../abstracts/" as *;
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-500;
+  padding: 0 $spacing-200 $spacing-400;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-200;
+}
+
+.area {
+  width: 100%;
+  height: 12.5rem;
+  resize: none;
+}
+
+legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+fieldset {
+  display: flex;
+  flex-direction: column;
+  border: none;
+  gap: $spacing-150;
+}
+
+.center {
+  text-align: center;
+}
+
+.checkbox-input {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-300;
+}
+.container-1 {
+  display: grid;
+  gap: $spacing-200;
+}
+.stat-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  color: $neutral-900;
+  padding: $spacing-250;
+  border-radius: 12px;
+  gap: $spacing-100;
+  background-repeat: no-repeat;
+  background-position: right -3.25rem center;
+  background-size: 9.375rem;
+  min-height: 8.125rem;
+  &.purple {
+    background-color: $blue-400;
+    background-image: url(/assets/images/pattern-character-count.svg);
+  }
+  &.yellow {
+    background-color: $yellow-500;
+    background-image: url(/assets/images/pattern-word-count.svg);
+  }
+  &.orange {
+    background-color: $orange-500;
+    background-image: url(/assets/images/pattern-sentence-count.svg);
+  }
+}
+.container-2 {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-250;
+}
+.list-container {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-150;
+  li {
+    display: grid;
+    grid-template-columns: 1rem auto minmax(5.4375rem, max-content);
+    grid-template-rows: 1fr;
+    gap: 0.875rem;
+    align-items: center;
+    grid-template-areas: "letter progress percentage";
+    .letter {
+      grid-area: letter;
+    }
+    .progress {
+      grid-area: progress;
+    }
+    .counter {
+      grid-area: percentage;
+    }
+  }
+}
+progress {
+  accent-color: $blue-400;
+  background-color: $neutral-800;
+  appearance: none;
+  border: none;
+  height: 0.75rem;
+  width: 100%;
+  border-radius: $radius-full;
+  &::-webkit-progress-bar {
+    background-color: $neutral-800;
+    border-radius: $radius-full;
+  }
+  &::-webkit-progress-value {
+    background-color: $blue-400;
+    border-radius: $radius-full;
+  }
+  &::-moz-progress-bar {
+    background-color: $blue-400;
+    border-radius: $radius-full;
+  }
+}
+.checkboxes {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-150;
+}
+.limit-num {
+  width: 3.4375rem;
+  background-color: transparent;
+  padding: $spacing-050 $spacing-150;
+  border: 1px solid $neutral-600;
+  border-radius: 6px;
+  color: $neutral-0;
+  height: 100%;
+  -moz-appearance: textfield;
+  appearance: textfield;
+  display: none;
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+.textarea-divider {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.error-text {
+  display: none;
+  gap: $spacing-100;
+  color: $orange-500;
+}
+.right-align {
+  text-align: right;
+}
+@media screen and (min-width: 48rem) {
+  .center {
+    display: flex;
+    width: 31.875rem;
+    margin: auto;
+  }
+  fieldset {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  .checkboxes {
+    flex-direction: row;
+    gap: $spacing-300;
+  }
+  .container-1 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .stat-container {
+    padding: $spacing-200 $spacing-150;
+    background-position: right -4.5rem center;
+    min-height: 9.375rem;
+  }
+}
+@media screen and (min-width: 64rem) {
+  body {
+    width: 61.875rem;
+    margin: auto;
+    padding: $spacing-400 0 $spacing-800;
+  }
+  main {
+    gap: $spacing-600;
+    padding: 0;
+  }
+  .stat-container {
+    padding: $spacing-200;
+    background-position: right -2rem center;
+  }
+}
+
+.notransition {
+  -webkit-transition: none !important;
+  -moz-transition: none !important;
+  -o-transition: none !important;
+  transition: none !important;
+}

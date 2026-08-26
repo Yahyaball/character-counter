@@ -1,0 +1,25 @@
+@use "../abstracts/" as *;
+
+body {
+  background-color: $neutral-900;
+  color: $neutral-200;
+}
+h1 {
+  color: $neutral-100;
+}
+.light-mode {
+  background-color: $neutral-0;
+  color: $neutral-900;
+  h1 {
+    color: $neutral-900;
+  }
+  progress {
+    background-color: $neutral-100;
+    &::-webkit-progress-bar {
+      background-color: $neutral-100;
+    }
+  }
+  .limit-num {
+    color: $neutral-900;
+  }
+}

@@ -1,0 +1,55 @@
+@use "../abstracts/" as *;
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-200;
+  margin-bottom: $spacing-500;
+  .logo {
+    width: 11.5875rem;
+  }
+}
+.settings {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  background-color: $neutral-700;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 250ms ease;
+  .button-icon {
+    background-color: transparent;
+  }
+  &:hover,
+  &:focus-visible {
+    background-color: $neutral-600;
+  }
+}
+
+.light-mode {
+  .settings {
+    background-color: $neutral-100;
+    &:hover,
+    &:focus-visible {
+      background-color: $neutral-200;
+    }
+  }
+}
+
+@media screen and (min-width: 48rem) {
+  header {
+    padding: 1.125rem 2rem;
+    .logo {
+      width: 15.345625rem;
+    }
+  }
+}
+@media screen and (min-width: 64rem) {
+  header {
+    padding: 0;
+    margin-bottom: $spacing-600;
+  }
+}

@@ -1,0 +1,52 @@
+@use "../abstracts/" as *;
+
+textarea {
+  background-color: $neutral-800;
+  border-radius: $radius-12;
+  border: $spacing-025 solid $neutral-700;
+  padding: $spacing-250;
+  transition:
+    background-color 250ms ease,
+    border 250ms ease,
+    box-shadow 250ms ease;
+  color: $neutral-200;
+  &::placeholder {
+    color: $neutral-200;
+  }
+  &:hover {
+    background-color: $neutral-700;
+    border: $spacing-025 solid $neutral-600;
+  }
+  &:focus {
+    background-color: $neutral-800;
+    border: $spacing-025 solid $blue-500;
+    box-shadow: 0 0 10px 0 $blue-400;
+  }
+  &.error {
+    border: $spacing-025 solid $orange-500;
+    box-shadow: 0 0 8px 0 $orange-500;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.light-mode {
+  textarea {
+    background-color: $neutral-100;
+    border: $spacing-025 solid $neutral-200;
+    color: $neutral-700;
+    &::placeholder {
+      color: $neutral-700;
+    }
+    &:hover {
+      background-color: $neutral-200;
+      border: $spacing-025 solid $neutral-200;
+    }
+    &:focus {
+      background-color: $neutral-200;
+      border: $spacing-025 solid $blue-500;
+      box-shadow: 0 0 10px 0 $blue-400;
+    }
+  }
+}

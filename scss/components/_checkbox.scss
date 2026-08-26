@@ -1,0 +1,60 @@
+@use "../abstracts/" as *;
+input[type="checkbox"] {
+  position: relative;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid $neutral-200;
+  border-radius: $spacing-050;
+  cursor: pointer;
+  transition:
+    border 250ms ease,
+    box-shadow 250ms ease,
+    background-color 250ms ease;
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+  &:hover {
+    border: 1px solid $neutral-0;
+  }
+  &:focus-visible,
+  &:active {
+    border: 1px solid $neutral-200;
+    box-shadow:
+      0 0 0 2px $neutral-0,
+      0 0 0 4px $blue-400;
+    background-color: $neutral-0;
+  }
+  &::after {
+    position: absolute;
+    top: -15%;
+    left: 50%;
+    transform: translate(-50%, 0%);
+    content: url("/assets/images/icon-check.svg");
+    display: none;
+  }
+  &:checked {
+    background-color: $blue-400;
+    border: none;
+    &:hover {
+      background-color: $blue-500;
+    }
+    &::after {
+      display: block;
+    }
+  }
+}
+
+.light-mode {
+  input[type="checkbox"] {
+    border: 1px solid $neutral-900;
+    &:hover {
+      border: 1px solid $neutral-600;
+    }
+    &:checked {
+      background-color: $blue-400;
+      border: none;
+    }
+  }
+}
