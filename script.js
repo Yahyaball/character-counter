@@ -104,7 +104,7 @@ textarea.addEventListener("input", (e) => {
         if (totalCharacters > limitInput.valueAsNumber) {
           textarea.classList.add("error");
           errorText.style.display = "flex";
-          errorText.innerHTML = `<img src="assets/images/icon-info.svg" aria-hidden="true" class="error-icon"/>Limit reached! Your text exceeds ${limitInput.valueAsNumber} characters.`;
+          errorText.innerHTML = `<img src="assets/images/icon-info.svg" aria-hidden="true"/>Limit reached! Your text exceeds ${limitInput.valueAsNumber} characters.`;
         } else {
           textarea.classList.remove("error");
           errorText.style.display = "none";
