@@ -116,6 +116,12 @@ h1 {
 .light-mode .limit-num {
   color: #12131a;
 }
+.light-mode .error-text {
+  color: #da3701;
+}
+.light-mode .error-text img {
+  filter: brightness(75%);
+}
 
 textarea {
   background-color: #21222c;
@@ -169,6 +175,10 @@ textarea.error {
   background-color: #e4e4ef;
   border: 0.125rem solid #c27cf8;
   box-shadow: 0 0 10px 0 #d3a0fa;
+}
+.light-mode textarea.error {
+  border: 0.125rem solid #da3701;
+  box-shadow: 0 0 8px 0 #da3701;
 }
 
 input[type=checkbox] {

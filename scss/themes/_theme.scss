@@ -22,4 +22,11 @@ h1 {
   .limit-num {
     color: $neutral-900;
   }
+  .error-text {
+    color: $orange-800;
+    img {
+      filter: brightness(75%);
+    }
+  }
+
 }

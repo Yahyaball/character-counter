@@ -48,5 +48,9 @@ textarea {
       border: $spacing-025 solid $blue-500;
       box-shadow: 0 0 10px 0 $blue-400;
     }
+  &.error {
+    border: $spacing-025 solid $orange-800;
+    box-shadow: 0 0 8px 0 $orange-800;
+  }
   }
 }
